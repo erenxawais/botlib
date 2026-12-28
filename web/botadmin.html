@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AWAIS XMD admin</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="admin">
+<section>
+<h1>Admin</h1>
+<form id="login" class="card">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button type="submit">Open panel</button>
+</form>
+<p id="msg" role="status" aria-live="polite"></p>
+<div id="panel" hidden>
+<div class="row"><select id="server" aria-label="Server"></select><button type="button" id="refresh">Refresh</button></div>
+<p id="stats"></p>
+<h2>Controls</h2>
+<div class="card">
+<label class="check"><input type="checkbox" id="paidMode"><span>Paid mode (pairing needs a key)</span></label>
+<label class="check"><input type="checkbox" id="maintenance"><span>Pause new pairing</span></label>
+<label for="notice">Notice shown on the website</label><input id="notice" maxlength="200">
+<button type="button" id="save">Save</button>
+<button type="button" id="update">Update bot from GitHub and restart</button>
+</div>
+<h2>Connected users</h2><table><tbody id="sessions"></tbody></table>
+<h2>Access keys</h2>
+<div class="row"><input id="days" type="number" min="1" max="3650" value="30" aria-label="Days"><button type="button" id="newKey">Create key</button></div>
+<table><tbody id="keys"></tbody></table>
+</div>
+</section>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>
